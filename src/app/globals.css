@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --forest-deep: #0D2018;
+  --forest: #1A3A2A;
+  --forest-light: #2A5A3A;
+  --gold: #C9A96E;
+  --gold-light: #E8D5A3;
+  --cream: #F5F0E8;
+  --marble: #F8F6F2;
+  --charcoal: #1C1C1C;
+  --ink: #0A0A0A;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  line-height: 2.2;
+  background-color: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  cursor: none;
+}
+
+.font-display {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* Custom Cursor */
+.custom-cursor-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: multiply;
+  transition: transform 0.1s ease;
+}
+
+.custom-cursor-ring {
+  position: fixed;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  mix-blend-mode: multiply;
+}
+
+/* Luxury Transitions */
+.luxury-fade-in {
+  animation: luxuryFadeIn 0.9s ease forwards;
+}
+
+@keyframes luxuryFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gold Border Button */
+.gold-button {
+  display: inline-block;
+  padding: 16px 32px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  transition: all 0.5s ease;
+  cursor: pointer;
+}
+
+.gold-button:hover {
+  background: var(--gold);
+  color: var(--forest-deep);
+}
+
+/* Text Link with Gold Underline */
+.gold-link {
+  color: var(--gold);
+  text-decoration: none;
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+.gold-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+
+.gold-link:hover::after {
+  width: 100%;
+}
+
+/* Eyebrow Label */
+.eyebrow-label {
+  font-size: 10px;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Scroll Reveal Class */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Product Card Hover */
+.product-card-image {
+  transition: transform 0.7s ease;
+}
+
+.product-card:hover .product-card-image {
+  transform: scale(1.04);
+}
+
+/* Form Input - Gold Bottom Border */
+.luxury-input {
+  width: 100%;
+  padding: 16px 0;
+  border: none;
+  border-bottom: 1px solid var(--gold);
+  background: transparent;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.4s ease;
+}
+
+.luxury-input:focus {
+  border-bottom-color: var(--forest-deep);
+}
+
+.luxury-input::placeholder {
+  color: var(--gold);
+  opacity: 0.6;
+}
+
+/* Hide default cursor on desktop */
+@media (min-width: 768px) {
+  body * {
+    cursor: none;
+  }
+  
+  body a, body button, body input, body select {
+    cursor: none;
+  }
+}
